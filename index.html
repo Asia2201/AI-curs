@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПІБ та клас — Штучний інтелект і суспільство (10 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">10 КЛАС • ШІ І СУСПІЛЬСТВО</span>
+                <span class="brand-title">Штучний інтелект і суспільство: Інтерактивний курс</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 100 балів</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn active"><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="theory_simulators.html" class="nav-btn "><span class="step-num">2</span> Теорія та 5 симуляторів</a>
+            <a href="practice.html" class="nav-btn "><span class="step-num">3</span> Практичні завдання (4)</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">4</span> Тести (32)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">5</span> Звіт (100 балів)</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 1. Реєстрація учасника курсу (10 клас)</h1>
+    <p>Вітаємо на інтерактивній навчальній платформі з курсу <strong>«Штучний інтелект і суспільство»</strong>! Введіть своє прізвище, ім’я та оберіть клас, щоб система автоматично зберігала ваші бали за симулятори, практичні завдання та тести.</p>
+
+    <div class="hero-grid">
+        <div>
+            <div id="registration-status"></div>
+            <form id="student-form">
+                <div class="form-group">
+                    <label for="student-name">Прізвище та ім’я учня / учениці *</label>
+                    <input type="text" id="student-name" placeholder="Наприклад: Шевченко Максим" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-class">Клас *</label>
+                    <select id="student-class" required>
+                        <option value="">-- Оберіть ваш клас --</option>
+                        <option value="10-А">10-А</option>
+                        <option value="10-Б">10-Б</option>
+                        <option value="10-В">10-В</option>
+                        <option value="10-Г">10-Г</option>
+                        <option value="10 клас">10 клас</option>
+                    </select>
+                </div>
+
+                <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.25rem;">
+                    <button type="submit" class="btn btn-ruby">Розпочати навчання →</button>
+                    <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Очистити дані</button>
+                </div>
+            </form>
+        </div>
+
+        
+<div class="illustration-box">
+    <svg viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Новорічна ілюстрація ШІ та суспільства для 10 класу">
+        <defs>
+            <linearGradient id="nyBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#132e24"/>
+                <stop offset="100%" stop-color="#1f4d3c"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e5b84b"/>
+                <stop offset="100%" stop-color="#c9972c"/>
+            </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="408" height="298" rx="16" fill="url(#nyBg)" stroke="#c9972c" stroke-width="2.5"/>
+
+        <!-- Сніжинки та зірки -->
+        <circle cx="48" cy="44" r="3" fill="#fdf7e7" opacity="0.85"/>
+        <circle cx="370" cy="48" r="3.5" fill="#e5b84b" opacity="0.9"/>
+        <circle cx="342" cy="84" r="2.5" fill="#ffffff" opacity="0.75"/>
+        <circle cx="72" cy="88" r="2.5" fill="#e5b84b" opacity="0.8"/>
+        <circle cx="52" cy="240" r="3" fill="#ffffff" opacity="0.7"/>
+        <circle cx="368" cy="246" r="3" fill="#e5b84b" opacity="0.85"/>
+
+        <!-- Ялинка-нейромережа по центру -->
+        <polygon points="210,36 146,120 274,120" fill="#2d6a53" stroke="#e5b84b" stroke-width="1.5"/>
+        <polygon points="210,82 126,184 294,184" fill="#245945" stroke="#e5b84b" stroke-width="1.5"/>
+        <polygon points="210,136 108,242 312,242" fill="#1b4736" stroke="#e5b84b" stroke-width="1.5"/>
+        <rect x="196" y="242" width="28" height="24" rx="4" fill="#8f5d38"/>
+
+        <!-- Зірка-ядро ШІ на верхівці -->
+        <polygon points="210,18 215,30 228,30 218,38 222,50 210,42 198,50 202,38 192,30 205,30" fill="url(#goldGrad)"/>
+
+        <!-- Вузли нейромережі на ялинці -->
+        <line x1="210" y1="68" x2="178" y2="108" stroke="#e5b84b" stroke-width="1.5" opacity="0.8"/>
+        <line x1="210" y1="68" x2="242" y2="108" stroke="#e5b84b" stroke-width="1.5" opacity="0.8"/>
+        <line x1="178" y1="108" x2="156" y2="164" stroke="#e5b84b" stroke-width="1.5" opacity="0.8"/>
+        <line x1="242" y1="108" x2="264" y2="164" stroke="#e5b84b" stroke-width="1.5" opacity="0.8"/>
+        <line x1="178" y1="108" x2="210" y2="164" stroke="#ffffff" stroke-width="1.2" opacity="0.6"/>
+        <line x1="242" y1="108" x2="210" y2="164" stroke="#ffffff" stroke-width="1.2" opacity="0.6"/>
+
+        <!-- Новорічні кульки-вузли -->
+        <circle cx="210" cy="68" r="7" fill="#b8293d" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="178" cy="108" r="7" fill="#e5b84b" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="242" cy="108" r="7" fill="#b8293d" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="156" cy="164" r="8" fill="#b8293d" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="210" cy="164" r="8" fill="#e5b84b" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="264" cy="164" r="8" fill="#b8293d" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="144" cy="222" r="7" fill="#e5b84b" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="210" cy="222" r="7" fill="#b8293d" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="276" cy="222" r="7" fill="#e5b84b" stroke="#ffffff" stroke-width="1.5"/>
+
+        <!-- Бейджі тем -->
+        <rect x="24" y="272" width="372" height="24" rx="8" fill="rgba(255,255,255,0.14)" stroke="#e5b84b" stroke-width="1"/>
+        <text x="210" y="288" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Промптинг • Content Master • Мультимедіа • Синергія та Етика ШІ</text>
+    </svg>
+    <p class="illustration-caption">Нейромережа майбутнього: 3 навчальні розділи • 5 симуляторів • 32 тести • 100 балів</p>
+</div>
+
+    </div>
+
+    <div class="info-box">
+        <h3>Структура курсу та розподіл 100 балів</h3>
+        <ul style="margin-left:1.3rem; margin-top:0.4rem;">
+            <li><strong>Сторінка 2 — Теорія (Розділи 1–3) та 5 симуляторів:</strong> інтерактивний конспект усіх тем і 5 робочих ШІ-тренажерів (<strong>20 балів</strong>: 5 × 4 бали).</li>
+            <li><strong>Сторінка 3 — 4 практичні завдання:</strong> створення промптів, проєктування мультимедійного продукту, аналіз достовірності й етики ШІ-контенту та цифрова синергія (<strong>28 балів</strong>: 4 × 7 балів).</li>
+            <li><strong>Сторінка 4 — 32 тестові завдання:</strong> 18 тестів з однією відповіддю, 5 завдань на співвідношення, 5 із відкритою відповіддю та 4 завдання на перевірку відповідей ШІ (<strong>52 бали</strong>).</li>
+            <li><strong>Сторінка 5 — Підсумковий звіт:</strong> автоматичний підрахунок усіх <strong>100 балів</strong> (з урахуванням симуляторів) та експорт у <strong>PDF</strong> або <strong>HTML</strong>.</li>
+        </ul>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Штучний інтелект і суспільство • 10 клас • Підсумкова оцінка: 100 балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderInfo();
+            initPage1();
+        });
+    </script>
+</body>
+</html>
