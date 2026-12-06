@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тести (32) — Штучний інтелект і суспільство (10 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">10 КЛАС • ШІ І СУСПІЛЬСТВО</span>
+                <span class="brand-title">Штучний інтелект і суспільство: Інтерактивний курс</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 100 балів</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="theory_simulators.html" class="nav-btn "><span class="step-num">2</span> Теорія та 5 симуляторів</a>
+            <a href="practice.html" class="nav-btn "><span class="step-num">3</span> Практичні завдання (4)</a>
+            <a href="quiz.html" class="nav-btn active"><span class="step-num">4</span> Тести (32)</a>
+            <a href="report.html" class="nav-btn "><span class="step-num">5</span> Звіт (100 балів)</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <h1>Сторінка 4. Підсумкове тестування (32 завдання — 52 бали)</h1>
+    <p>Виконайте всі <strong>32 завдання</strong> за темами курсу «Штучний інтелект і суспільство»: класичні тести, встановлення відповідності, відкриті відповіді та завдання на критичну перевірку відповідей ШІ.</p>
+
+    <div id="quiz-result-banner" class="feedback-msg"></div>
+
+    <div class="section-header-banner">Частина 1. Тестові завдання з однією правильною відповіддю (18 × 1.5 б. = 27 балів)</div>
+    <div id="quiz-single-container"></div>
+
+    <div class="section-header-banner">Частина 2. Завдання на встановлення відповідності (5 × 2 б. = 10 балів)</div>
+    <div id="quiz-match-container"></div>
+
+    <div class="section-header-banner">Частина 3. Завдання з відкритою формою відповіді (5 × 1.5 б. = 7.5 бала)</div>
+    <div id="quiz-open-container"></div>
+
+    <div class="section-header-banner">Частина 4. Завдання на перевірку відповідей ШІ — Фактчекінг та Етика (4 × 1.875 б. = 7.5 бала)</div>
+    <div id="quiz-aicheck-container"></div>
+
+    <div style="margin-top:1.6rem; display:flex; gap:0.9rem; flex-wrap:wrap;">
+        <button type="button" id="quiz-submit-btn" class="btn btn-ruby">Завершити та перевірити 32 тести</button>
+        <button type="button" id="quiz-retry-btn" class="btn btn-outline" style="display:none;">Пройти тест повторно</button>
+    </div>
+
+    <div class="page-footer-nav">
+        <a href="practice.html" class="btn btn-outline">← Назад: Практичні завдання</a>
+        <a href="report.html" class="btn btn-ruby">Далі: Звіт (100 балів) →</a>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Штучний інтелект і суспільство • 10 клас • Підсумкова оцінка: 100 балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderInfo();
+            initQuizPage();
+        });
+    </script>
+</body>
+</html>

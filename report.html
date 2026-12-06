@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звіт (100 балів) — Штучний інтелект і суспільство (10 клас)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="brand">
+                <span class="brand-badge">10 КЛАС • ШІ І СУСПІЛЬСТВО</span>
+                <span class="brand-title">Штучний інтелект і суспільство: Інтерактивний курс</span>
+            </div>
+            <div class="status-widgets">
+                <div class="status-pill">
+                    <span>Учень:</span>
+                    <strong id="header-student-info">Не вказано</strong>
+                </div>
+                <div class="status-pill">
+                    <span>Бали:</span>
+                    <strong id="header-score-info">0 / 100 балів</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Навігація по сторінках">
+        <div class="nav-steps">
+            <a href="index.html" class="nav-btn "><span class="step-num">1</span> ПІБ та клас</a>
+            <a href="theory_simulators.html" class="nav-btn "><span class="step-num">2</span> Теорія та 5 симуляторів</a>
+            <a href="practice.html" class="nav-btn "><span class="step-num">3</span> Практичні завдання (4)</a>
+            <a href="quiz.html" class="nav-btn "><span class="step-num">4</span> Тести (32)</a>
+            <a href="report.html" class="nav-btn active"><span class="step-num">5</span> Звіт (100 балів)</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+<div class="card">
+    <div id="report-printable-area" class="report-sheet">
+        <div class="report-header">
+            <span class="brand-badge">СЕРТИФІКАТ-ЗВІТ • 10 КЛАС</span>
+            <h1 style="border:none; margin-top:0.65rem; margin-bottom:0.25rem;">Штучний інтелект і суспільство</h1>
+            <p style="color:var(--text-muted); margin-bottom:0;">Підсумкове оцінювання знань та практичних навичок (100-бальна шкала)</p>
+        </div>
+
+        <table class="ref-table" style="margin-bottom:1.4rem;">
+            <tbody>
+                <tr>
+                    <th style="width:36%;">Прізвище та ім’я учня / учениці:</th>
+                    <td><strong id="rep-student-name">—</strong></td>
+                </tr>
+                <tr>
+                    <th>Клас:</th>
+                    <td><strong id="rep-student-class">—</strong></td>
+                </tr>
+                <tr>
+                    <th>Дата формування звіту:</th>
+                    <td id="rep-date">—</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="report-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="rep-sim-score">0 / 20</div>
+                <div class="stat-label">5 симуляторів (по 4 б.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-prac-score">0 / 28</div>
+                <div class="stat-label">4 практичні (по 7 б.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-quiz-score">0 / 52</div>
+                <div class="stat-label">32 тестові завдання</div>
+            </div>
+            <div class="stat-card grade-highlight">
+                <div class="stat-value" id="rep-total-score">0 / 100</div>
+                <div class="stat-label">Загальний результат (100 б.)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="rep-grade-12">1 / 12</div>
+                <div class="stat-label">Орієнтовна оцінка (12-бал.)</div>
+            </div>
+        </div>
+
+        <h3>Деталізація за 5 інтерактивними симуляторами (20 балів)</h3>
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th>Симулятор</th>
+                    <th>Статус</th>
+                    <th>Бали</th>
+                </tr>
+            </thead>
+            <tbody id="rep-sim-tbody"></tbody>
+        </table>
+
+        <h3>Деталізація за 4 практичними роботами (28 балів)</h3>
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th>Практична робота</th>
+                    <th>Статус</th>
+                    <th>Бали</th>
+                </tr>
+            </thead>
+            <tbody id="rep-prac-tbody"></tbody>
+        </table>
+
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:1.1rem;">
+            * Максимальний сумарний бал становить <strong>100 балів</strong>: 20 балів за 5 симуляторів + 28 балів за 4 практичні роботи + 52 бали за 32 тестові завдання.
+        </p>
+    </div>
+
+    <div class="page-footer-nav no-print">
+        <a href="quiz.html" class="btn btn-outline">← Назад: 32 тестові завдання</a>
+        <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+            <button type="button" id="download-pdf-btn" class="btn btn-ruby">Завантажити звіт у PDF</button>
+            <button type="button" id="download-html-btn" class="btn btn-gold">Завантажити звіт у HTML</button>
+            <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Почати заново</button>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+        Штучний інтелект і суспільство • 10 клас • Підсумкова оцінка: 100 балів
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderInfo();
+            initReportPage();
+        });
+    </script>
+</body>
+</html>
